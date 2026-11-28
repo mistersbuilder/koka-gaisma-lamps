@@ -3,85 +3,97 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Koka Gaisma — Handcrafted Latvian Rare Wood Lamps · Riga</title>
+  <title>Koka Gaisma — Collector Natural Wood Lighting · Riga, Latvia</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="design-tokens.css" />
   <style>
     :root {
-      --bg: #f5f1eb; --surface: #ede6dc; --card: #faf7f2; --ink: #191614;
-      --muted: #6b635a; --accent: #b38046; --accent-dark: #8e6130;
-      --border: rgba(25, 22, 20, 0.11); --radius-card: 14px; --radius-btn: 999px;
+      --bg: #f4efe7; --surface: #eae2d6; --card: #faf7f2; --obsidian: #141210;
+      --ink: #171412; --muted: #665e55; --accent: #b88a4a; --accent-dark: #8c622b;
+      --border: rgba(23, 20, 18, 0.11); --radius-card: 14px; --radius-btn: 999px;
       --font-display: "Cormorant Garamond", Georgia, serif;
       --font-ui: "Plus Jakarta Sans", system-ui, sans-serif;
     }
     body { background: var(--bg); color: var(--ink); font-family: var(--font-ui); }
     .container { width: min(1160px, 92vw); margin: 0 auto; }
-    header { position: sticky; top: 0; z-index: 40; backdrop-filter: blur(14px); background: rgba(245, 241, 235, 0.88); border-bottom: 1px solid var(--border); }
-    .nav-bar { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 16px; }
-    .brand { font-family: var(--font-display); font-size: 1.55rem; font-weight: 600; letter-spacing: 0.04em; text-decoration: none; color: var(--ink); }
-    .brand span { color: var(--accent); font-style: italic; font-weight: 500; }
-    .nav-links { display: flex; align-items: center; gap: 28px; }
-    .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.92rem; font-weight: 500; transition: color var(--transition-fast); }
+    header { position: sticky; top: 0; z-index: 40; backdrop-filter: blur(14px); background: rgba(244, 239, 231, 0.9); border-bottom: 1px solid var(--border); }
+    .nav-bar { display: flex; align-items: center; justify-content: space-between; height: 74px; gap: 16px; }
+    .brand { font-family: var(--font-display); font-size: 1.6rem; font-weight: 600; letter-spacing: 0.06em; text-decoration: none; color: var(--ink); }
+    .brand span { color: var(--accent-dark); font-style: italic; font-weight: 500; }
+    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 500; transition: color var(--transition-fast); }
     .nav-links a:hover { color: var(--ink); }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 22px; border-radius: var(--radius-btn); font-size: 0.9rem; font-weight: 600; text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: transform var(--transition-fast), background var(--transition-fast); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 24px; border-radius: var(--radius-btn); font-size: 0.88rem; font-weight: 600; text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: transform var(--transition-fast), background var(--transition-fast); }
     .btn:active { transform: scale(var(--scale-press)); }
-    .btn-primary { background: var(--ink); color: #faf7f2; }
-    .btn-primary:hover { background: #2d2824; }
+    .btn-primary { background: var(--obsidian); color: #faf7f2; }
+    .btn-primary:hover { background: #2a2521; }
     .btn-outline { border-color: var(--border); color: var(--ink); background: transparent; }
     .btn-outline:hover { background: var(--surface); }
     .burger-btn { display: none; width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--ink); font-size: 1.25rem; cursor: pointer; }
-    .mobile-menu-panel { display: none; flex-direction: column; gap: 12px; padding: 16px 4vw 22px; border-top: 1px solid var(--border); background: var(--bg); }
+    .mobile-menu-panel { display: none; flex-direction: column; gap: 10px; padding: 16px 4vw 22px; border-top: 1px solid var(--border); background: var(--bg); }
     .mobile-menu-panel.open { display: flex; }
     .mobile-menu-panel a { text-decoration: none; color: var(--ink); font-weight: 500; padding: 8px 0; }
-    section { padding: 76px 0; }
-    .eyebrow { text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.74rem; font-weight: 600; color: var(--accent-dark); margin-bottom: 12px; display: block; }
-    h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.08; }
-    h1 { font-size: clamp(2.5rem, 5.2vw, 4.3rem); margin-bottom: 18px; }
-    h2 { font-size: clamp(2rem, 3.4vw, 2.9rem); margin-bottom: 14px; }
-    .lead { color: var(--muted); font-size: 1.05rem; max-width: 56ch; }
-    .hero { padding: 56px 0 64px; }
-    .hero-grid { display: grid; grid-template-columns: 1.05fr 1.15fr; gap: 40px; align-items: center; }
+    section { padding: 78px 0; }
+    .eyebrow { text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.72rem; font-weight: 600; color: var(--accent-dark); margin-bottom: 12px; display: block; }
+    h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.06; }
+    h1 { font-size: clamp(2.6rem, 5.2vw, 4.45rem); margin-bottom: 18px; }
+    h2 { font-size: clamp(2.05rem, 3.5vw, 3rem); margin-bottom: 14px; }
+    .lead { color: var(--muted); font-size: 1.02rem; max-width: 60ch; }
+    .hero { padding: 54px 0 64px; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 1.15fr; gap: 42px; align-items: center; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
-    .hero-meta { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--border); font-size: 0.86rem; color: var(--muted); }
-    .hero-meta strong { display: block; color: var(--ink); font-size: 1.05rem; font-variant-numeric: tabular-nums; }
-    .hero-media { position: relative; border-radius: var(--radius-card); overflow: hidden; border: 1px solid var(--border); background: #191614; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 26px; margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); }
+    .hero-meta strong { display: block; color: var(--ink); font-size: 1.08rem; font-variant-numeric: tabular-nums; }
+    .hero-media { position: relative; border-radius: var(--radius-card); overflow: hidden; border: 1px solid var(--border); background: var(--obsidian); }
     .hero-media img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
-    .hero-caption { position: absolute; left: 16px; bottom: 16px; padding: 8px 14px; border-radius: 999px; background: rgba(25, 22, 20, 0.76); color: #faf7f2; font-size: 0.8rem; backdrop-filter: blur(8px); }
+    .hero-caption { position: absolute; left: 16px; bottom: 16px; padding: 8px 14px; border-radius: 999px; background: rgba(20, 18, 16, 0.82); color: #faf7f2; font-size: 0.78rem; backdrop-filter: blur(8px); }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 34px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); overflow: hidden; display: flex; flex-direction: column; transition: transform var(--transition-smooth); }
     .card:hover { transform: translateY(-4px); }
     .card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
     .card-body { padding: 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
     .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-    .card-top h3 { font-size: 1.55rem; }
+    .card-top h3 { font-size: 1.58rem; }
     .price { font-weight: 600; color: var(--accent-dark); font-variant-numeric: tabular-nums; }
     .spec-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 10px; }
-    .chip { font-size: 0.76rem; padding: 4px 10px; border-radius: 999px; background: var(--surface); color: var(--muted); }
-    .config-wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; margin-top: 30px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 26px; }
-    .preview-stage { position: relative; border-radius: 12px; overflow: hidden; background: #171513; min-height: 360px; }
+    .chip { font-size: 0.75rem; padding: 4px 10px; border-radius: 999px; background: var(--surface); color: var(--muted); }
+    .dark-band { background: var(--obsidian); color: #f6f1ea; }
+    .dark-band .lead { color: #bfb6aa; }
+    .dark-band .eyebrow { color: #dfb172; }
+    .scale-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); border-radius: var(--radius-card); padding: 26px; display: flex; flex-direction: column; gap: 12px; }
+    .scale-card.featured { border-color: rgba(223, 177, 114, 0.55); background: rgba(184, 138, 74, 0.08); }
+    .mult-badge { display: inline-flex; align-self: flex-start; padding: 4px 12px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; background: rgba(223,177,114,0.16); color: #e8c48d; }
+    .matrix-wrap { margin-top: 28px; overflow-x: auto; border: 1px solid rgba(255,255,255,0.12); border-radius: var(--radius-card); }
+    .matrix { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    .matrix th, .matrix td { padding: 14px 18px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.09); }
+    .matrix th { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.12em; color: #c9bfb2; background: rgba(255,255,255,0.03); }
+    .matrix td strong { color: #f6f1ea; font-variant-numeric: tabular-nums; }
+    .config-wrap { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 28px; margin-top: 30px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 26px; }
+    .preview-stage { position: relative; border-radius: 12px; overflow: hidden; background: var(--obsidian); min-height: 400px; }
     .preview-stage img { width: 100%; height: 100%; object-fit: cover; transition: opacity var(--transition-smooth); }
     .glow-overlay { position: absolute; inset: 0; pointer-events: none; transition: background 320ms ease; mix-blend-mode: soft-light; }
-    .preview-badge { position: absolute; top: 14px; left: 14px; background: rgba(25,22,20,0.8); color: #faf7f2; padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; }
-    .ctrl-group { margin-bottom: 18px; }
-    .ctrl-label { display: block; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 8px; font-weight: 600; }
+    .preview-badge { position: absolute; top: 14px; left: 14px; background: rgba(20,18,16,0.84); color: #faf7f2; padding: 6px 13px; border-radius: 999px; font-size: 0.78rem; }
+    .preview-dim { position: absolute; bottom: 14px; left: 14px; background: rgba(20,18,16,0.82); color: #e8c48d; padding: 6px 13px; border-radius: 999px; font-size: 0.78rem; font-variant-numeric: tabular-nums; }
+    .ctrl-group { margin-bottom: 16px; }
+    .ctrl-label { display: block; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 8px; font-weight: 600; }
     .pill-grid { display: flex; flex-wrap: wrap; gap: 8px; }
-    .pill { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg); color: var(--ink); font-size: 0.85rem; cursor: pointer; transition: all var(--transition-fast); }
-    .pill.active { background: var(--ink); color: #faf7f2; border-color: var(--ink); }
-    .summary-box { margin-top: 18px; padding: 16px; border-radius: 12px; background: var(--surface); display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
-    .summary-price { font-size: 1.55rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .pill { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg); color: var(--ink); font-size: 0.84rem; cursor: pointer; transition: all var(--transition-fast); }
+    .pill.active { background: var(--obsidian); color: #faf7f2; border-color: var(--obsidian); }
+    .summary-box { margin-top: 16px; padding: 16px 18px; border-radius: 12px; background: var(--surface); display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; }
+    .summary-price { font-size: 1.7rem; font-weight: 600; font-variant-numeric: tabular-nums; }
     .woods-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 28px; }
     .wood-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 18px; }
     .swatch { height: 42px; border-radius: 8px; margin-bottom: 12px; }
-    .order-box { background: #191614; color: #faf7f2; border-radius: var(--radius-card); padding: 38px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+    .order-box { background: var(--obsidian); color: #faf7f2; border-radius: var(--radius-card); padding: 38px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
     .order-box .lead { color: #c7bfb5; }
     .order-form { display: grid; gap: 12px; }
     .order-form input, .order-form select { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.07); color: #faf7f2; font-family: inherit; font-size: 0.92rem; }
-    .order-form button { background: var(--accent); color: #191614; border: none; }
-    .order-form button:hover { background: #c99457; }
-    .form-msg { font-size: 0.88rem; color: #e2c092; min-height: 1.2em; }
-    footer { border-top: 1px solid var(--border); padding: 34px 0; font-size: 0.86rem; color: var(--muted); }
+    .order-form button { background: var(--accent); color: #141210; border: none; }
+    .order-form button:hover { background: #cb9c5a; }
+    .form-msg { font-size: 0.88rem; color: #e8c48d; min-height: 1.2em; }
+    footer { border-top: 1px solid var(--border); padding: 34px 0; font-size: 0.85rem; color: var(--muted); }
     .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
     .legal-links { display: flex; flex-wrap: wrap; gap: 18px; }
     .legal-links a { color: var(--muted); text-decoration: none; }
@@ -93,7 +105,7 @@
       .nav-links, .nav-cta { display: none; }
       .burger-btn { display: inline-flex; align-items: center; justify-content: center; }
       .hero-grid, .grid-3, .config-wrap, .woods-grid, .order-box { grid-template-columns: 1fr; }
-      section { padding: 52px 0; }
+      section { padding: 54px 0; }
     }
   </style>
 </head>
@@ -102,20 +114,20 @@
     <div class="container nav-bar">
       <a class="brand" href="#top">KOKA <span>Gaisma</span></a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="#collection">Collection</a>
+        <a href="#collection">3 Types</a>
+        <a href="#scales">3 Sizes (2&times;)</a>
         <a href="#configurator">Configurator</a>
         <a href="#woods">Rare Woods</a>
-        <a href="#workshop">Workshop</a>
       </nav>
-      <a class="btn btn-primary nav-cta" href="#order">Reserve</a>
+      <a class="btn btn-primary nav-cta" href="#order">Commission</a>
       <button class="burger-btn" id="burgerBtn" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
     </div>
     <div class="mobile-menu-panel" id="mobileMenu">
-      <a href="#collection">Collection</a>
+      <a href="#collection">3 Product Types</a>
+      <a href="#scales">3 Sizes &amp; 2&times; Pricing</a>
       <a href="#configurator">Configurator</a>
       <a href="#woods">Rare Woods</a>
-      <a href="#workshop">Workshop</a>
-      <a href="#order">Reserve Batch</a>
+      <a href="#order">Commission a Piece</a>
     </div>
   </header>
 
@@ -123,73 +135,114 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">Handcrafted near Riga, Latvia</span>
-          <h1>Architectural light carved from rare Baltic timber.</h1>
-          <p class="lead">Three timeless lamp silhouettes — ceiling pendant, wall sconce, and table lamp — shaped in small batches from salvaged rare woods found in the wetlands and forests around Riga.</p>
+          <span class="eyebrow">Limited Collector Lighting · Near Riga, Latvia</span>
+          <h1>Pure rare Baltic timber, sculpted into architectural light.</h1>
+          <p class="lead">An exclusive natural lighting collection built around <strong>three architectural product types</strong> — Ceiling, Wall, and Table — each offered in <strong>three progressive sizes</strong> where every step up doubles timber presence, hand-carving hours, and collector value.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#configurator">Configure Your Lamp</a>
-            <a class="btn btn-outline" href="#collection">Explore 3 Models</a>
+            <a class="btn btn-primary" href="#configurator">Configure Type &amp; Size</a>
+            <a class="btn btn-outline" href="#scales">Explore 2&times; Size Ladder</a>
           </div>
           <div class="hero-meta">
-            <div><strong>3 Models</strong>Ceiling · Wall · Table</div>
-            <div><strong>40 km</strong>Timber radius from Riga</div>
-            <div><strong>2700K</strong>Warm CRI 95+ LED</div>
+            <div><strong>3 Types</strong>Ceiling · Wall · Table</div>
+            <div><strong>3 Sizes</strong>1&times; · 2&times; · 4&times; Scale</div>
+            <div><strong>100% Natural</strong>Raw Oil &amp; Salvaged Timber</div>
           </div>
         </div>
         <div class="hero-media">
           <img src="images/pendant.jpg" alt="Handcrafted Latvian bog oak ceiling pendant lamp" />
-          <div class="hero-caption">Daugava Ceiling Pendant · Salvaged Bog Oak</div>
+          <div class="hero-caption">Daugava Ceiling Pendant · Size II Salon · Ancient Bog Oak</div>
         </div>
       </div>
     </section>
 
     <section id="collection" class="reveal-on-scroll">
       <div class="container">
-        <span class="eyebrow">The Core Trio</span>
-        <h2>Three models. One quiet timber language.</h2>
-        <p class="lead">Designed to work individually or as a unified lighting set across dining, hallway, and bedside spaces.</p>
+        <span class="eyebrow">01 · Three Product Types</span>
+        <h2>One natural material language across three forms.</h2>
+        <p class="lead">Every fixture is individually numbered, finished exclusively with cold-pressed Latvian linseed oil and natural beeswax, and accompanied by timber provenance coordinates near Riga.</p>
         <div class="grid-3">
           <article class="card">
             <img src="images/pendant.jpg" alt="Ceiling pendant wooden lamp" />
             <div class="card-body">
-              <div class="card-top"><h3>Daugava Pendant</h3><span class="price">from &euro;340</span></div>
-              <p class="lead" style="font-size:0.93rem;">Suspended ceiling centerpiece with slatted wood diffuser that casts warm architectural bands over dining tables.</p>
-              <div class="spec-row"><span class="chip">Ceiling</span><span class="chip">&Oslash; 42 cm</span><span class="chip">E27 / LED</span></div>
+              <div class="card-top"><h3>Daugava Ceiling</h3><span class="price">&euro;850 &ndash; &euro;3,400</span></div>
+              <p class="lead" style="font-size:0.92rem;">Suspended slatted centerpiece suspended on braided linen cord with brushed solid brass canopy.</p>
+              <div class="spec-row"><span class="chip">Ceiling Pendant</span><span class="chip">3 Sizes</span><span class="chip">CRI 97+ LED</span></div>
             </div>
           </article>
           <article class="card">
             <img src="images/wall.jpg" alt="Wall sconce wooden lamp" />
             <div class="card-body">
-              <div class="card-top"><h3>Gauja Wall</h3><span class="price">from &euro;220</span></div>
-              <p class="lead" style="font-size:0.93rem;">Sculpted wall sconce washing plaster or timber walls with glare-free up-and-down indirect evening light.</p>
-              <div class="spec-row"><span class="chip">Wall Mount</span><span class="chip">36 cm tall</span><span class="chip">Hardwire / Plug</span></div>
+              <div class="card-top"><h3>Gauja Wall</h3><span class="price">&euro;650 &ndash; &euro;2,600</span></div>
+              <p class="lead" style="font-size:0.92rem;">Carved natural wood architectural sconce washing plaster walls in warm, glare-free indirect light.</p>
+              <div class="spec-row"><span class="chip">Wall Mount</span><span class="chip">3 Sizes</span><span class="chip">Hardwire / Brass Switch</span></div>
             </div>
           </article>
           <article class="card">
             <img src="images/table.jpg" alt="Table wooden lamp" />
             <div class="card-body">
-              <div class="card-top"><h3>Ķemeri Table</h3><span class="price">from &euro;260</span></div>
-              <p class="lead" style="font-size:0.93rem;">Solid turned timber base paired with a warm linen diffuser and stepless brass dimmer for desks and consoles.</p>
-              <div class="spec-row"><span class="chip">Table</span><span class="chip">34 cm tall</span><span class="chip">Brass Dimmer</span></div>
+              <div class="card-top"><h3>Ķemeri Table</h3><span class="price">&euro;750 &ndash; &euro;3,000</span></div>
+              <p class="lead" style="font-size:0.92rem;">Monolithic hand-turned timber sculpture crowned with unbleached Baltic linen and stepless brass dimming.</p>
+              <div class="spec-row"><span class="chip">Table Sculpture</span><span class="chip">3 Sizes</span><span class="chip">Solid Brass Dimmer</span></div>
             </div>
           </article>
         </div>
       </div>
     </section>
 
+    <section id="scales" class="dark-band reveal-on-scroll">
+      <div class="container">
+        <span class="eyebrow">02 · Three Progressive Sizes · Exact 2&times; Pricing Architecture</span>
+        <h2 style="color:#f6f1ea;">Each size doubles scale, rarity, and value.</h2>
+        <p class="lead">Rare salvaged logs large enough to remain crack-free after slow kiln-seasoning are exponentially scarcer. That is why every model is offered in three clear tiers: Size II is exactly twice the price of Size I, and Size III is twice the price of Size II.</p>
+        <div class="grid-3">
+          <div class="scale-card">
+            <span class="mult-badge">Size I · Atelier (1&times;)</span>
+            <h3 style="font-size:1.75rem;color:#f6f1ea;">Intimate Scale</h3>
+            <p class="lead" style="font-size:0.92rem;">Crafted from prime narrow timber sections for bedrooms, reading corners, corridors, and boutique hospitality suites.</p>
+            <div style="margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,0.1);font-size:0.86rem;color:#e8c48d;">From &euro;650 &middot; Wall &euro;650 / Table &euro;750 / Ceiling &euro;850</div>
+          </div>
+          <div class="scale-card featured">
+            <span class="mult-badge">Size II · Salon (2&times;)</span>
+            <h3 style="font-size:1.75rem;color:#f6f1ea;">Signature Statement</h3>
+            <p class="lead" style="font-size:0.92rem;">Double the sculptural presence and hand-joinery time. Designed for dining tables, living lounges, and architectural consoles.</p>
+            <div style="margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,0.12);font-size:0.86rem;color:#e8c48d;">2&times; Size I &middot; Wall &euro;1,300 / Table &euro;1,500 / Ceiling &euro;1,700</div>
+          </div>
+          <div class="scale-card">
+            <span class="mult-badge">Size III · Grand (4&times;)</span>
+            <h3 style="font-size:1.75rem;color:#f6f1ea;">Monolithic Collector</h3>
+            <p class="lead" style="font-size:0.92rem;">Reserved for rare full-heartwood trunks. Built to order for double-height atriums, penthouses, and flagship galleries.</p>
+            <div style="margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,0.1);font-size:0.86rem;color:#e8c48d;">2&times; Size II &middot; Wall &euro;2,600 / Table &euro;3,000 / Ceiling &euro;3,400</div>
+          </div>
+        </div>
+        <div class="matrix-wrap">
+          <table class="matrix">
+            <thead>
+              <tr><th>Product Type</th><th>Size I &middot; Atelier (1&times;)</th><th>Size II &middot; Salon (2&times;)</th><th>Size III &middot; Grand (4&times;)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Daugava Ceiling Pendant</strong></td><td>&Oslash; 32 cm &middot; <strong>&euro;850</strong></td><td>&Oslash; 52 cm &middot; <strong>&euro;1,700</strong></td><td>&Oslash; 78 cm &middot; <strong>&euro;3,400</strong></td></tr>
+              <tr><td><strong>Gauja Wall Sconce</strong></td><td>28 cm H &middot; <strong>&euro;650</strong></td><td>46 cm H &middot; <strong>&euro;1,300</strong></td><td>72 cm H &middot; <strong>&euro;2,600</strong></td></tr>
+              <tr><td><strong>Ķemeri Table Lamp</strong></td><td>30 cm H &middot; <strong>&euro;750</strong></td><td>48 cm H &middot; <strong>&euro;1,500</strong></td><td>70 cm H &middot; <strong>&euro;3,000</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
     <section id="configurator" class="reveal-on-scroll">
       <div class="container">
-        <span class="eyebrow">Interactive Studio Preview</span>
-        <h2>Match your model with rare Latvian wood</h2>
+        <span class="eyebrow">03 · Interactive Bespoke Configurator</span>
+        <h2>Compose your Type, Size, and Rare Riga Timber</h2>
         <div class="config-wrap">
           <div class="preview-stage">
             <img id="cfgImg" src="images/pendant.jpg" alt="Configured lamp preview" />
             <div class="glow-overlay" id="cfgGlow"></div>
-            <div class="preview-badge" id="cfgBadge">Daugava Pendant · Bog Oak</div>
+            <div class="preview-badge" id="cfgBadge">Daugava Ceiling &middot; Size II Salon</div>
+            <div class="preview-dim" id="cfgDim">&Oslash; 52 cm &middot; 2&times; Collector Tier</div>
           </div>
           <div>
             <div class="ctrl-group">
-              <span class="ctrl-label">1. Lamp Model</span>
+              <span class="ctrl-label">1. Product Type (3 Models)</span>
               <div class="pill-grid" id="modelPills">
                 <button class="pill active" data-model="pendant">Ceiling Pendant</button>
                 <button class="pill" data-model="wall">Wall Sconce</button>
@@ -197,31 +250,40 @@
               </div>
             </div>
             <div class="ctrl-group">
-              <span class="ctrl-label">2. Rare Local Wood (Near Riga)</span>
-              <div class="pill-grid" id="woodPills">
-                <button class="pill active" data-wood="bogoak">Ancient Bog Oak (+&euro;90)</button>
-                <button class="pill" data-wood="birch">Curly Birch (+&euro;50)</button>
-                <button class="pill" data-wood="alder">Black Alder (+&euro;0)</button>
-                <button class="pill" data-wood="elm">Wild Wych Elm (+&euro;40)</button>
+              <span class="ctrl-label">2. Scale &amp; 2&times; Pricing Tier (3 Sizes)</span>
+              <div class="pill-grid" id="sizePills">
+                <button class="pill" data-size="s">Size I &middot; Atelier (1&times;)</button>
+                <button class="pill active" data-size="m">Size II &middot; Salon (2&times;)</button>
+                <button class="pill" data-size="l">Size III &middot; Grand (4&times;)</button>
               </div>
             </div>
             <div class="ctrl-group">
-              <span class="ctrl-label">3. Light Warmth</span>
+              <span class="ctrl-label">3. Rare Local Wood (Salvaged Near Riga)</span>
+              <div class="pill-grid" id="woodPills">
+                <button class="pill active" data-wood="bogoak">Ancient Bog Oak</button>
+                <button class="pill" data-wood="birch">Curly Birch</button>
+                <button class="pill" data-wood="alder">Black Alder</button>
+                <button class="pill" data-wood="elm">Wild Wych Elm</button>
+              </div>
+            </div>
+            <div class="ctrl-group">
+              <span class="ctrl-label">4. Natural Light Warmth</span>
               <div class="pill-grid" id="kelvinPills">
                 <button class="pill" data-kelvin="2200">2200K Candle</button>
                 <button class="pill active" data-kelvin="2700">2700K Warm</button>
-                <button class="pill" data-kelvin="3000">3000K Crisp</button>
+                <button class="pill" data-kelvin="3000">3000K Gallery</button>
               </div>
             </div>
             <div class="summary-box">
               <div>
-                <div style="font-size:0.82rem;color:var(--muted);" id="cfgOrigin">Origin: Salvaged Ķemeri &amp; Lielupe peat wetlands</div>
-                <div style="font-size:0.82rem;color:var(--muted);">Hand-finished in Riga · 10–14 days build</div>
+                <div style="font-size:0.84rem;font-weight:600;color:var(--ink);" id="cfgWoodTitle">Ancient Bog Oak &middot; Numbered Edition</div>
+                <div style="font-size:0.8rem;color:var(--muted);" id="cfgOrigin">Origin: Salvaged Ķemeri &amp; Lielupe peat wetlands</div>
+                <div style="font-size:0.78rem;color:var(--accent-dark);margin-top:2px;" id="cfgFormula">Pricing: &euro;850 base &times; 2 (Size II)</div>
               </div>
-              <div class="summary-price" id="cfgPrice">&euro;430</div>
+              <div class="summary-price" id="cfgPrice">&euro;1,700</div>
             </div>
             <div style="margin-top:16px;">
-              <a class="btn btn-primary" href="#order" style="width:100%;">Reserve This Configuration</a>
+              <a class="btn btn-primary" href="#order" style="width:100%;">Request Private Commission</a>
             </div>
           </div>
         </div>
@@ -230,52 +292,52 @@
 
     <section id="woods" class="reveal-on-scroll">
       <div class="container">
-        <span class="eyebrow">Salvaged Material Story</span>
-        <h2>Rare woods sourced within an hour of Riga</h2>
-        <p class="lead">We never clear-cut living rare trees. Each batch uses storm-felled or subfossil timber recovered from local riverbeds, bogs, and managed estates.</p>
+        <span class="eyebrow">04 · Provenance Near Riga</span>
+        <h2>Rare Baltic timber given a second life</h2>
+        <p class="lead">Zero living rare trees felled. Every plank is salvaged from storm-fallen trunks or subfossil riverbeds within an hour of Riga, air-dried for months, and finished strictly with organic oils.</p>
         <div class="woods-grid">
           <div class="wood-card">
-            <div class="swatch" style="background:linear-gradient(135deg,#201b18,#3d332c);"></div>
+            <div class="swatch" style="background:linear-gradient(135deg,#1d1815,#3b312a);"></div>
             <h3>Ancient Bog Oak</h3>
-            <p class="lead" style="font-size:0.88rem;margin-top:6px;">Subfossil oak darkened to deep charcoal by centuries of peat tannins in Latvian wetlands.</p>
+            <p class="lead" style="font-size:0.87rem;margin-top:6px;">Subfossil oak blackened naturally over centuries in Ķemeri and Lielupe peat bogs.</p>
           </div>
           <div class="wood-card">
-            <div class="swatch" style="background:linear-gradient(135deg,#d9be98,#b89263);"></div>
+            <div class="swatch" style="background:linear-gradient(135deg,#ddc29c,#b89262);"></div>
             <h3>Curly Birch</h3>
-            <p class="lead" style="font-size:0.88rem;margin-top:6px;">Rare Baltic rippled grain (<em>Gaiļa bērzs</em>) that shimmers like silk under warm LED light.</p>
+            <p class="lead" style="font-size:0.87rem;margin-top:6px;">Rare Baltic rippled grain (<em>Gaiļa bērzs</em>) with silk-like 3D shimmer under warm LED.</p>
           </div>
           <div class="wood-card">
             <div class="swatch" style="background:linear-gradient(135deg,#a96a48,#7a452b);"></div>
             <h3>Black Alder</h3>
-            <p class="lead" style="font-size:0.88rem;margin-top:6px;">Warm amber-red river-valley timber salvaged from Gauja wetlands; lightweight and velvety.</p>
+            <p class="lead" style="font-size:0.87rem;margin-top:6px;">Velvety amber-crimson timber rescued from fallen trees along the Gauja valley.</p>
           </div>
           <div class="wood-card">
             <div class="swatch" style="background:linear-gradient(135deg,#7c5b40,#4d3726);"></div>
             <h3>Wild Wych Elm</h3>
-            <p class="lead" style="font-size:0.88rem;margin-top:6px;">Dramatic interlocked grain from storm-felled trees near Sigulda and Pierīga estates.</p>
+            <p class="lead" style="font-size:0.87rem;margin-top:6px;">Dramatic interlocked grain salvaged from historic Pierīga and Sigulda estates.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="workshop" class="reveal-on-scroll">
+    <section class="reveal-on-scroll" style="padding-top:12px;">
       <div class="container">
         <div class="order-box" id="order">
           <div>
-            <span class="eyebrow" style="color:#e2c092;">Riga Workshop · First Batch</span>
-            <h2 style="color:#faf7f2;">Reserve a prototype or request wood samples.</h2>
-            <p class="lead">Every lamp is numbered, oiled with natural linseed oil, and wired to EU CE standards. Leave your email to receive current timber batch photos from our Riga studio.</p>
+            <span class="eyebrow" style="color:#e8c48d;">Private Allocation · Riga Atelier</span>
+            <h2 style="color:#faf7f2;">Reserve from our next timber batch.</h2>
+            <p class="lead">Because rare salvaged logs vary piece by piece, we send private photographs of available grain slabs before carving begins. Worldwide insured delivery from Latvia.</p>
           </div>
           <form class="order-form" id="reserveForm">
-            <input type="text" id="custName" placeholder="Your name" required />
+            <input type="text" id="custName" placeholder="Your name or interior studio" required />
             <input type="email" id="custEmail" placeholder="Email address" required />
             <select id="custModel">
-              <option value="Daugava Ceiling Pendant">Daugava Ceiling Pendant</option>
-              <option value="Gauja Wall Sconce">Gauja Wall Sconce</option>
-              <option value="Ķemeri Table Lamp">Ķemeri Table Lamp</option>
-              <option value="Full 3-Lamp Set">Full 3-Lamp Set (-10%)</option>
+              <option value="Daugava Ceiling Pendant">Daugava Ceiling Pendant (Size I / II / III)</option>
+              <option value="Gauja Wall Sconce">Gauja Wall Sconce (Size I / II / III)</option>
+              <option value="Ķemeri Table Lamp">Ķemeri Table Lamp (Size I / II / III)</option>
+              <option value="Architectural Full Set">Architectural 3-Type Commission</option>
             </select>
-            <button class="btn" type="submit">Request Timber Batch</button>
+            <button class="btn" type="submit">Request Timber Dossier</button>
             <div class="form-msg" id="formMsg" role="status"></div>
           </form>
         </div>
@@ -285,7 +347,7 @@
 
   <footer>
     <div class="container foot-row">
-      <div>&copy; 2026 Koka Gaisma · Riga, Latvia</div>
+      <div>&copy; 2026 Koka Gaisma &middot; Collector Wood Lighting Atelier, Riga, Latvia</div>
       <div class="legal-links">
         <a href="#page-privacy" data-open-doc="privacy">Privacy</a>
         <a href="#page-terms" data-open-doc="terms">Terms</a>
@@ -298,29 +360,39 @@
   <script src="orqanix-category-pages.js"></script>
   <script>
     const MODELS = {
-      pendant: { name: "Daugava Pendant", base: 340, img: "images/pendant.jpg" },
-      wall:    { name: "Gauja Wall",      base: 220, img: "images/wall.jpg" },
-      table:   { name: "Ķemeri Table",    base: 260, img: "images/table.jpg" }
+      pendant: { name: "Daugava Ceiling", base: 850, dims: { s: "Ø 32 cm", m: "Ø 52 cm", l: "Ø 78 cm" }, img: "images/pendant.jpg" },
+      wall:    { name: "Gauja Wall",      base: 650, dims: { s: "28 cm H", m: "46 cm H", l: "72 cm H" }, img: "images/wall.jpg" },
+      table:   { name: "Ķemeri Table",    base: 750, dims: { s: "30 cm H", m: "48 cm H", l: "70 cm H" }, img: "images/table.jpg" }
+    };
+    const SIZES = {
+      s: { label: "Size I · Atelier", mult: 1, tier: "1× Intimate Scale" },
+      m: { label: "Size II · Salon",  mult: 2, tier: "2× Signature Statement" },
+      l: { label: "Size III · Grand", mult: 4, tier: "4× Monolithic Collector" }
     };
     const WOODS = {
-      bogoak: { name: "Ancient Bog Oak", add: 90, origin: "Salvaged Ķemeri & Lielupe peat wetlands" },
-      birch:  { name: "Curly Birch",     add: 50, origin: "Select Baltic stands in Vidzeme & Pierīga" },
-      alder:  { name: "Black Alder",     add: 0,  origin: "Fallen timber from Gauja river valleys" },
-      elm:    { name: "Wild Wych Elm",   add: 40, origin: "Storm-salvaged trees near Sigulda & Riga" }
+      bogoak: { name: "Ancient Bog Oak", origin: "Salvaged Ķemeri & Lielupe peat wetlands" },
+      birch:  { name: "Curly Birch",     origin: "Select Baltic stands in Vidzeme & Pierīga" },
+      alder:  { name: "Black Alder",     origin: "Fallen timber from Gauja river valleys" },
+      elm:    { name: "Wild Wych Elm",   origin: "Storm-salvaged estates near Sigulda & Riga" }
     };
     const KELVIN = {
-      2200: "radial-gradient(circle at 50% 45%, rgba(255,152,58,0.42), transparent 68%)",
+      2200: "radial-gradient(circle at 50% 45%, rgba(255,152,58,0.44), transparent 68%)",
       2700: "radial-gradient(circle at 50% 45%, rgba(255,196,118,0.28), transparent 68%)",
       3000: "radial-gradient(circle at 50% 45%, rgba(255,235,205,0.2), transparent 68%)"
     };
-    const state = { model: "pendant", wood: "bogoak", kelvin: "2700" };
+    const state = { model: "pendant", size: "m", wood: "bogoak", kelvin: "2700" };
+    function fmtEur(n) { return "€" + n.toLocaleString("en-IE"); }
     function renderCfg() {
-      const m = MODELS[state.model], w = WOODS[state.wood];
+      const m = MODELS[state.model], s = SIZES[state.size], w = WOODS[state.wood];
+      const total = m.base * s.mult;
       document.getElementById("cfgImg").src = m.img;
       document.getElementById("cfgGlow").style.background = KELVIN[state.kelvin];
-      document.getElementById("cfgBadge").textContent = `${m.name} · ${w.name}`;
+      document.getElementById("cfgBadge").textContent = `${m.name} · ${s.label}`;
+      document.getElementById("cfgDim").textContent = `${m.dims[state.size]} · ${s.tier}`;
+      document.getElementById("cfgWoodTitle").textContent = `${w.name} · Numbered Edition`;
       document.getElementById("cfgOrigin").textContent = `Origin: ${w.origin}`;
-      document.getElementById("cfgPrice").textContent = `€${m.base + w.add}`;
+      document.getElementById("cfgFormula").textContent = `2× Size Ladder: ${fmtEur(m.base)} (Size I) × ${s.mult} = ${fmtEur(total)}`;
+      document.getElementById("cfgPrice").textContent = fmtEur(total);
     }
     function bindGroup(id, key) {
       document.getElementById(id).addEventListener("click", (e) => {
@@ -331,7 +403,8 @@
         renderCfg();
       });
     }
-    bindGroup("modelPills", "model"); bindGroup("woodPills", "wood"); bindGroup("kelvinPills", "kelvin");
+    bindGroup("modelPills", "model"); bindGroup("sizePills", "size");
+    bindGroup("woodPills", "wood"); bindGroup("kelvinPills", "kelvin");
     renderCfg();
     const burger = document.getElementById("burgerBtn"), menu = document.getElementById("mobileMenu");
     burger.addEventListener("click", () => {
@@ -341,7 +414,7 @@
     menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => menu.classList.remove("open")));
     document.getElementById("reserveForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      document.getElementById("formMsg").textContent = `Saved locally for ${document.getElementById("custName").value}. Ready to wire to your Riga studio email.`;
+      document.getElementById("formMsg").textContent = `Allocation request logged for ${document.getElementById("custName").value}. Ready to connect to your Riga studio inbox.`;
       e.target.reset();
     });
     const io = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) en.target.classList.add("visible"); }), { threshold: 0.12 });
